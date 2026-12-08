@@ -339,37 +339,56 @@ function shuffle(items) {
   return shuffled;
 }
 
-function compareByDistance(first, second) {
-  if (first.sy_dist === null && second.sy_dist === null) return 0;
-  if (first.sy_dist === null) return 1;
-  if (second.sy_dist === null) return -1;
-  return first.sy_dist - second.sy_dist;
-}
-
 async function selectRecommendedPlanets(candidates) {
-  const imageCandidates = [];
-  const candidatesWithoutImages = [];
   const scanList = shuffle(candidates).slice(0, IMAGE_CANDIDATE_SCAN_COUNT);
+  const imageInfoList = await Promise.all(scanList.map(fetchPlanetImage));
+  const scanRecommendations = scanList.map((planet, index) => ({
+    planet,
+    imageInfo: imageInfoList[index]
+  }));
 
-  for (let index = 0; index < scanList.length; index += RECOMMENDATION_COUNT) {
-    const batch = scanList.slice(index, index + RECOMMENDATION_COUNT);
-    const imageInfoList = await Promise.all(batch.map(fetchPlanetImage));
+  const selected = shuffle(scanRecommendations).slice(0, RECOMMENDATION_COUNT);
+  const realPhotos = selected.filter(({ imageInfo }) => imageInfo.isRealPhoto);
 
-    batch.forEach((planet, batchIndex) => {
-      const recommendation = { planet, imageInfo: imageInfoList[batchIndex] };
-      if (recommendation.imageInfo.imageUrl === DEFAULT_PLACEHOLDER_IMAGE) {
-        candidatesWithoutImages.push(recommendation);
-      } else {
-        imageCandidates.push(recommendation);
-      }
+  if (realPhotos.length > 1) {
+    const nonRealCandidates = shuffle(scanRecommendations.filter(({ planet, imageInfo }) =>
+      !imageInfo.isRealPhoto &&
+      !selected.some(recommendation => recommendation.planet.pl_name === planet.pl_name)
+    ));
+
+    let replacementIndex = 0;
+    selected.forEach((recommendation, index) => {
+      if (!recommendation.imageInfo.isRealPhoto) return;
+      if (index === selected.indexOf(realPhotos[0])) return;
+      if (replacementIndex >= nonRealCandidates.length) return;
+
+      selected[index] = nonRealCandidates[replacementIndex];
+      replacementIndex += 1;
     });
-
-    if (imageCandidates.length >= RECOMMENDATION_COUNT) break;
   }
 
-  return [...imageCandidates, ...candidatesWithoutImages]
-    .slice(0, RECOMMENDATION_COUNT)
-    .sort((first, second) => compareByDistance(first.planet, second.planet));
+  if (!selected.some(({ imageInfo }) => imageInfo.isRealPhoto)) {
+    const realPhotoCandidates = shuffle(scanRecommendations.filter(({ planet, imageInfo }) =>
+      imageInfo.isRealPhoto &&
+      !selected.some(recommendation => recommendation.planet.pl_name === planet.pl_name)
+    ));
+
+    if (realPhotoCandidates.length && Math.random() < 0.5) {
+      const nonRealIndexes = selected
+        .map((recommendation, index) => ({ recommendation, index }))
+        .filter(({ recommendation }) =>
+          !recommendation.imageInfo.isRealPhoto &&
+          recommendation.imageInfo.imageUrl !== DEFAULT_PLACEHOLDER_IMAGE
+        );
+      const replacementPool = nonRealIndexes.length
+        ? nonRealIndexes
+        : selected.map((recommendation, index) => ({ recommendation, index }));
+      const replacement = replacementPool[Math.floor(Math.random() * replacementPool.length)];
+      selected[replacement.index] = realPhotoCandidates[0];
+    }
+  }
+
+  return selected;
 }
 
 async function displayRandomPlanet() {
