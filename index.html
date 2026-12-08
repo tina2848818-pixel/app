@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07111f" />
+    <title>宇宙賃貸 - 星々の間取り探し</title>
+    <link rel="preconnect" href="https://exoplanetarchive.ipac.caltech.edu" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="宇宙賃貸 ホーム">
+        <span class="brand-mark" aria-hidden="true">◎</span>
+        <span>宇宙賃貸</span>
+      </a>
+      <nav aria-label="メインナビゲーション">
+        <a href="#search">物件を探す</a>
+        <a href="#guide">ご利用案内</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-orbit orbit-one" aria-hidden="true"></div>
+        <div class="hero-orbit orbit-two" aria-hidden="true"></div>
+        <div class="hero-copy">
+          <p class="eyebrow">HABITABLE ZONE RENTALS</p>
+          <h1 id="hero-title">地球でない、<br />あなただけの住まい。</h1>
+          <p>未知の星々から、理想の暮らしに近い惑星をランダムでご紹介。</p>
+          <div class="data-source-callout" aria-label="NASAの公開データを使用">
+            <span class="data-source-mark" aria-hidden="true">NASA</span>
+            <span class="data-source-copy">
+              <strong>地球の次は、どの星に住む？</strong>
+              <small>NASAの系外惑星データから、宇宙のマイホーム候補を発掘。</small>
+            </span>
+            <span class="data-source-tag">NASA OPEN DATA</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="search-panel" id="search" aria-label="物件検索">
+        <div class="search-heading">
+          <span>お部屋検索</span>
+          <span class="search-status" id="searchStatus">NASAデータベース接続中</span>
+        </div>
+        <form id="searchForm">
+          <fieldset>
+            <legend>希望の間取り</legend>
+            <div class="option-grid layout-options">
+              <label><input type="radio" name="layout" value="all" checked /><span>すべて</span></label>
+              <label><input type="radio" name="layout" value="1R" /><span>1R</span></label>
+              <label><input type="radio" name="layout" value="1LDK" /><span>1LDK</span></label>
+              <label><input type="radio" name="layout" value="2LDK" /><span>2LDK</span></label>
+              <label><input type="radio" name="layout" value="maisonette" /><span>メゾネット</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>日当たり・温度の好み</legend>
+            <div class="option-grid temperature-options">
+              <label><input type="radio" name="temperature" value="any" checked /><span>おまかせ</span></label>
+              <label><input type="radio" name="temperature" value="warm" /><span>温暖</span></label>
+              <label><input type="radio" name="temperature" value="cool" /><span>涼しめ</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>希望賃料（月額目安）</legend>
+            <select name="rent" id="rentSelect" aria-label="希望賃料">
+              <option value="any">こだわらない</option>
+              <option value="under-10">10万円以内</option>
+              <option value="10-20">10〜20万円</option>
+              <option value="over-20">20万円以上</option>
+            </select>
+          </fieldset>
+
+          <button class="search-button" type="submit">
+            <span>お部屋を探す</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </form>
+      </section>
+
+      <section class="results" aria-labelledby="results-title">
+        <div class="results-heading">
+          <div>
+            <p class="eyebrow">TODAY'S SELECTION</p>
+            <h2 id="results-title">おすすめ物件</h2>
+          </div>
+          <span id="resultCount">3件</span>
+        </div>
+
+        <div id="cardContainer" class="card-container" aria-live="polite">
+          <article class="property-card skeleton-card" aria-label="読み込み中">
+            <div class="card-visual skeleton"></div>
+            <div class="card-body">
+              <div class="skeleton skeleton-line"></div>
+              <div class="skeleton skeleton-line short"></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="guide" id="guide">
+        <p class="eyebrow">WELCOME GUIDE</p>
+        <h2>宇宙賃貸へようこそ</h2>
+        <div class="guide-grid">
+          <div><strong>01</strong><span>NASAの観測データから選定</span></div>
+          <div><strong>02</strong><span>暮らしに合う条件を指定</span></div>
+          <div><strong>03</strong><span>未知の惑星物件を発見</span></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>宇宙賃貸</span>
+      <small>Data provided by NASA Exoplanet Archive &amp; NASA Image and Video Library</small>
+    </footer>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
