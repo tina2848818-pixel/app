@@ -262,6 +262,7 @@ fieldset select:focus-visible { outline: 3px solid rgba(61, 99, 221, .25); borde
   border-bottom: 1px solid #ccd4df;
   padding-bottom: 16px;
 }
+#results-title { scroll-margin-top: 24px; }
 .results-heading h2, .guide h2 { margin: 0; font-size: 26px; letter-spacing: -0.02em; }
 .results-heading > span { color: var(--muted); font-size: 12px; }
 

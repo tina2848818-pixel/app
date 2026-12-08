@@ -75,6 +75,7 @@ const searchStatus = document.getElementById("searchStatus");
 const resultCount = document.getElementById("resultCount");
 const searchForm = document.getElementById("searchForm");
 const searchButton = searchForm.querySelector(".search-button");
+const resultsTitle = document.getElementById("results-title");
 
 function asNumber(value) {
   const number = Number(value);
@@ -438,6 +439,10 @@ async function displayRandomPlanet() {
 searchForm.addEventListener("submit", event => {
   event.preventDefault();
   displayRandomPlanet();
+  resultsTitle.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
 });
 
 fetchPlanets();
